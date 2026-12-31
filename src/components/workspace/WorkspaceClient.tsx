@@ -1,9 +1,9 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import AnalysisResults from './AnalysisResults';
 import AnalysisLoading from './AnalysisLoading';
 import Image from 'next/image';
-import { useState } from 'react';
 import {
     sampleProjects,
     type AnalyzeResponse,
@@ -17,6 +17,18 @@ export default function WorkspaceClient() {
     const [showAnalysis, setShowAnalysis] = useState(false);
     const [analysisData, setAnalysisData] = useState<AnalyzeResponse | null>(null);
     const MAX_CHARACTERS = 5000;
+
+    // Prefill the workspace when a user selects a template.
+    useEffect(() => {
+        const templateRequest = window.localStorage.getItem(
+            'briefready-template-request'
+        );
+
+        if (templateRequest) {
+            setRequest(templateRequest);
+            window.localStorage.removeItem('briefready-template-request');
+        }
+    }, []);
 
     const handleClear = () => {
         setRequest('');
