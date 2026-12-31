@@ -4,7 +4,10 @@ import AnalysisResults from './AnalysisResults';
 import AnalysisLoading from './AnalysisLoading';
 import Image from 'next/image';
 import { useState } from 'react';
-import { sampleProjects } from '@/lib/workspaceData';
+import {
+    sampleProjects,
+    type AnalyzeResponse,
+} from '@/lib/workspaceData';
 
 export default function WorkspaceClient() {
     const [request, setRequest] = useState('');
@@ -12,7 +15,7 @@ export default function WorkspaceClient() {
     const [error, setError] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [showAnalysis, setShowAnalysis] = useState(false);
-
+    const [analysisData, setAnalysisData] = useState<AnalyzeResponse | null>(null);
     const MAX_CHARACTERS = 5000;
 
     const handleClear = () => {
@@ -29,7 +32,7 @@ export default function WorkspaceClient() {
             ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
 
-    const handleAnalyse = () => {
+    const handleAnalyse = async () => {
         if (!request.trim()) {
             setError('Please enter your client request before analysing.');
             return;
@@ -43,6 +46,50 @@ export default function WorkspaceClient() {
         setError('');
         setIsLoading(true);
         setShowAnalysis(true);
+        setShowResults(false);
+        setAnalysisData(null);
+
+        try {
+            const response = await fetch(
+                'https://briefready-nwei.onrender.com/api/analyze',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        requestText: request.trim(),
+                    }),
+                }
+            );
+
+            if (!response.ok) {
+                const errorText = await response.text();
+                throw new Error(
+                    `Analysis failed (${response.status}): ${errorText}`
+                );
+            }
+
+            const data: AnalyzeResponse = await response.json();
+
+            setAnalysisData(data);
+            setShowAnalysis(false);
+            setShowResults(true);
+
+        } catch (err) {
+            console.error('Backend analysis error:', err);
+
+            setShowAnalysis(false);
+
+            setError(
+                err instanceof Error
+                    ? err.message
+                    : 'Something went wrong. Please try again.'
+            );
+
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     const accentStyles = {
@@ -65,11 +112,7 @@ export default function WorkspaceClient() {
     if (showAnalysis) {
         return (
             <AnalysisLoading
-                onComplete={() => {
-                    setIsLoading(false);
-                    setShowAnalysis(false);
-                    setShowResults(true);
-                }}
+                onComplete={() => { }}
             />
         );
     }
@@ -78,6 +121,7 @@ export default function WorkspaceClient() {
         return (
             <AnalysisResults
                 originalText={request}
+                analysisData={analysisData!}
                 onNewRequest={() => {
                     setRequest('');
                     setShowResults(false);

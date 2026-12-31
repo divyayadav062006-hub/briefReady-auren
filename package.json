@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.5",
+    "jspdf": "^4.2.1",
     "next": "^15.5.9",
     "postcss": "^8.5.35",
     "react": "^19.1.1",
