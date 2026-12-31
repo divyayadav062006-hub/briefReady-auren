@@ -172,6 +172,12 @@ export default function WorkspaceClient() {
 
                         <a
                             href="/templates"
+                            onClick={() => {
+                                window.sessionStorage.setItem(
+                                    'briefready-workspace-to-templates',
+                                    'true'
+                                );
+                            }}
                             className="rounded-full px-4 py-2 text-xs font-medium text-[#64716D] transition hover:bg-white hover:text-[#075B53] sm:text-sm"
                         >
                             Templates

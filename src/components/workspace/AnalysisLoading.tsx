@@ -63,9 +63,14 @@ export default function AnalysisLoading({
                 <div className="mb-7 text-center">
 
                     <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#D8F1E9] text-[#075B53]">
-                        <span className="material-symbols-outlined animate-spin text-3xl">
-                            sync
+
+                        <span
+                            className="material-symbols-outlined animate-spin text-3xl"
+
+                        >
+                            refresh
                         </span>
+
                     </div>
 
                     <h1 className="text-2xl font-bold text-[#202B2A]">
@@ -79,6 +84,7 @@ export default function AnalysisLoading({
                 </div>
 
                 {/* Progress */}
+
                 <div className="mb-3 flex items-center justify-between">
 
                     <span className="text-xs font-semibold text-[#64716D]">
@@ -101,6 +107,7 @@ export default function AnalysisLoading({
                 </div>
 
                 {/* Five Stages */}
+
                 <div className="mt-9 space-y-5">
 
                     {stages.map((stage, index) => {
@@ -116,10 +123,10 @@ export default function AnalysisLoading({
 
                                 <div
                                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${completed
-                                            ? 'bg-[#075B53] text-white'
-                                            : active
-                                                ? 'bg-[#D8F1E9] text-[#075B53]'
-                                                : 'bg-[#F3F0E7] text-[#929992]'
+                                        ? 'bg-[#075B53] text-white'
+                                        : active
+                                            ? 'bg-[#D8F1E9] text-[#075B53]'
+                                            : 'bg-[#F3F0E7] text-[#929992]'
                                         }`}
                                 >
 
@@ -137,8 +144,8 @@ export default function AnalysisLoading({
 
                                     <p
                                         className={`text-sm font-semibold ${active || completed
-                                                ? 'text-[#075B53]'
-                                                : 'text-[#929992]'
+                                            ? 'text-[#075B53]'
+                                            : 'text-[#929992]'
                                             }`}
                                     >
                                         {stage}
